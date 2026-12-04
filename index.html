@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StructuraLab - Structural Analysis & Reinforced Concrete Design</title>
+    <meta name="description" content="Professional Civil Engineering Structural Analysis & Reinforced Concrete Design web application based on SNI 2847:2013 and classical structural mechanics." />
+    <meta property="og:title" content="StructuraLab - Structural Analysis & Reinforced Concrete Design" />
+    <meta property="og:description" content="Analyze beams, frames, trusses, and design reinforced concrete elements with transparent step-by-step engineering mathematics." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('structuralab_theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

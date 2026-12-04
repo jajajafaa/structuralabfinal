@@ -1,0 +1,299 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --sl-canvas: #F4F8FD;
+  --sl-sky-top: #E6F1FC;
+  --sl-sky-mid: #F6FAFF;
+  --sl-sky-bottom: #EBF4FD;
+  --sl-surface-glass: rgba(255, 255, 255, 0.52);
+  --sl-surface-glass-strong: rgba(255, 255, 255, 0.78);
+  --sl-surface-solid: #FFFFFF;
+  --sl-border-glass: rgba(255, 255, 255, 0.65);
+  --sl-border-hairline: #E2E8F0;
+  --sl-ink: #0F172A;
+  --sl-ink-secondary: #334155;
+  --sl-ink-muted: #64748B;
+  --sl-primary: #2563EB;
+  --sl-accent-cyan: #0EA5E9;
+  --sl-accent-dark: #1E1E1E;
+  --sl-accent-dark-hover: #0F172A;
+  --sl-glass-shadow: 0 8px 32px rgba(31, 38, 135, 0.07);
+}
+
+.dark {
+  color-scheme: dark;
+  --sl-canvas: #060B19;
+  --sl-sky-top: #091229;
+  --sl-sky-mid: #060B19;
+  --sl-sky-bottom: #0B142B;
+  --sl-surface-glass: rgba(15, 23, 42, 0.55);
+  --sl-surface-glass-strong: rgba(15, 23, 42, 0.82);
+  --sl-surface-solid: #0F172A;
+  --sl-border-glass: rgba(255, 255, 255, 0.1);
+  --sl-border-hairline: rgba(255, 255, 255, 0.12);
+  --sl-ink: #F8FAFC;
+  --sl-ink-secondary: #CBD5E1;
+  --sl-ink-muted: #94A3B8;
+  --sl-primary: #38BDF8;
+  --sl-accent-cyan: #38BDF8;
+  --sl-accent-dark: #FFFFFF;
+  --sl-accent-dark-hover: #F1F5F9;
+  --sl-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
+    background-color: var(--sl-canvas);
+    color: var(--sl-ink);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 300ms ease, color 300ms ease;
+  }
+
+  code, kbd, samp, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-feature-settings: "tnum" 1;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.glass-slab {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: var(--sl-glass-shadow);
+}
+
+.dark .glass-slab {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow: var(--sl-glass-shadow);
+}
+
+.dark .glass-card {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-dock {
+  background: rgba(255, 255, 255, 0.64);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--sl-glass-shadow);
+}
+
+.dark .glass-dock {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Subtle CAD Dot-Grid Pattern for Engineering Viewports */
+.bg-cad-dots {
+  background-color: #FCFDFF;
+  background-image: radial-gradient(circle, #CBD5E1 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.dark .bg-cad-dots {
+  background-color: #0B1222;
+  background-image: radial-gradient(circle, rgba(148, 163, 184, 0.2) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.bg-engineering-grid {
+  background-color: #F8FAFC;
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.dark .bg-engineering-grid {
+  background-color: #09101E;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* 60fps Compositor-Only Engineering Animations */
+@keyframes slFloat {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes slWaveShift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-160px, 0, 0);
+  }
+}
+
+@keyframes slBlueprintPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes slBlueprintFlow {
+  0% {
+    stroke-dashoffset: 64;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes slFadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-sl-enter {
+  opacity: 0;
+  animation: slFadeSlideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sl-enter-d1 {
+  animation-delay: 0.08s;
+}
+
+.animate-sl-enter-d2 {
+  animation-delay: 0.16s;
+}
+
+.animate-sl-enter-d3 {
+  animation-delay: 0.24s;
+}
+
+.animate-sl-enter-d4 {
+  animation-delay: 0.32s;
+}
+
+.animate-sl-float {
+  animation: slFloat 5s ease-in-out infinite;
+}
+
+.animate-sl-float-delayed {
+  animation: slFloat 5.6s ease-in-out 0.9s infinite;
+}
+
+.animate-sl-float-slow {
+  animation: slFloat 6.2s ease-in-out 1.6s infinite;
+}
+
+.animate-sl-wave {
+  animation: slWaveShift 2.8s linear infinite;
+}
+
+.animate-sl-blueprint {
+  animation: slBlueprintPulse 3.6s ease-in-out infinite;
+}
+
+.animate-sl-flow {
+  stroke-dasharray: 10 6;
+  animation: slBlueprintFlow 3s linear infinite;
+}
+
+@keyframes slUdlPulse {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes slBmdHalo {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(1.22);
+  }
+}
+
+.animate-sl-udl {
+  animation: slUdlPulse 3.5s ease-in-out infinite;
+}
+
+.animate-sl-bmd-halo {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: slBmdHalo 3.5s ease-in-out infinite;
+}
+
+.sl-support-hover {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), stroke 200ms ease, color 200ms ease;
+  cursor: pointer;
+}
+
+.sl-support-hover:hover {
+  transform: scale(1.2);
+}
+
+.sl-peak-node-hover {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), fill 200ms ease, stroke 200ms ease;
+  cursor: pointer;
+}
+
+.sl-peak-node-hover:hover {
+  transform: scale(1.38);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sl-enter,
+  .animate-sl-float,
+  .animate-sl-float-delayed,
+  .animate-sl-float-slow,
+  .animate-sl-wave,
+  .animate-sl-blueprint,
+  .animate-sl-flow,
+  .animate-sl-udl,
+  .animate-sl-bmd-halo {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .sl-support-hover:hover,
+  .sl-peak-node-hover:hover {
+    transform: none;
+  }
+}
